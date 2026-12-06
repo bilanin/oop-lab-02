@@ -27,6 +27,11 @@ public class Lab2 {
 
       found = true;
 
+      if (!method.canAccess(target)) {
+        System.out.println("Access denied for: " + method.getName());
+        continue;
+      }
+
       Class<?>[] types = method.getParameterTypes();
       Object[] arguments = new Object[types.length];
 
@@ -34,7 +39,6 @@ public class Lab2 {
         arguments[i] = createArgument(types[i]);
       }
 
-      method.setAccessible(true);
       method.invoke(target, arguments);
     }
 
