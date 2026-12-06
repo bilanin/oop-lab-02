@@ -4,15 +4,17 @@ import java.lang.reflect.Method;
 public class Lab2 {
   private static RepeatableService service = new RepeatableService();
 
-  public static void main(String[] args) throws ReflectiveOperationException {
-    // RepeatableService service = new RepeatableService();
-
-    invoke(service, "get");
-    invoke(service, "add");
-    invoke(service, "printProtected");
-    invoke(service, "inspectProtected");
-    invoke(service, "calculatePrivate");
-    invoke(service, "printPrivate");
+  public static void main(String[] args) {
+    try {
+      invoke(service, "get");
+      invoke(service, "add");
+      invoke(service, "printProtected");
+      invoke(service, "inspectProtected");
+      invoke(service, "calculatePrivate");
+      invoke(service, "printPrivate");
+    } catch (ReflectiveOperationException e) {
+      System.out.println("Failed to invoke methods in RepeatableService: " + e.getMessage());
+    }
   }
 
   private static void invoke(Object target, String name) throws ReflectiveOperationException {
